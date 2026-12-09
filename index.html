@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ladder</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0c0c0d">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0c0d;color:#f3f1ec;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:26px}
+h1{font:700 34px/1.1 Georgia,serif;margin:18px 0 8px}
+p{color:#a19f9a;max-width:340px;margin:0 auto 20px}
+a,button{display:inline-block;background:#f3f1ec;color:#0c0c0d;font:600 16px system-ui;border:0;border-radius:12px;padding:13px 22px;text-decoration:none;margin:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>The Ladder</h1>
+  <p id="msg">Install The Ladder on your home screen. It opens your job feed.</p>
+  <button id="install" hidden>Install The Ladder</button>
+  <a id="open" href="https://claude.ai/artifact/Y7PFHVqsBs5YYR29Kd7zSx">Open The Ladder</a>
+</main>
+<script>
+const APP = 'https://claude.ai/artifact/Y7PFHVqsBs5YYR29Kd7zSx';
+const standalone = matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).has('app');
+if (standalone) location.replace(APP);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+let ev = null; const btn = document.getElementById('install');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; btn.hidden = false; });
+btn.onclick = async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; btn.hidden = true; document.getElementById('msg').textContent = 'Installed. Open The Ladder from your home screen.'; };
+addEventListener('appinstalled', () => { btn.hidden = true; });
+if (!standalone) setTimeout(() => { if (btn.hidden) document.getElementById('msg').textContent = 'In Chrome, tap ⋮ then "Add to home screen" to install The Ladder.'; }, 2500);
+</script>
+</body>
+</html>
