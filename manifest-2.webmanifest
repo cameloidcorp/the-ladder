@@ -1,7 +1,7 @@
 {
  "name": "The Ladder",
  "short_name": "The Ladder",
- "id": "./?app=1",
+ "id": "./?ladder=2",
  "description": "LinkedIn job alerts with pasted ads and match scores.",
  "start_url": "./?app=1",
  "scope": "./",
